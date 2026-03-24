@@ -42,15 +42,50 @@ This writes:
 - `artifacts/walkthrough/tuning_sweep.csv`
 - `artifacts/walkthrough/summary.json`
 
-## Open the notebook walkthrough
+## Quadruped experiment (Ant-v5)
+
+Install extras:
 
 ```bash
-uv sync --extra notebook --extra interpret
+uv sync --extra quadruped
+```
+
+Run script (train/distill/tune/plot):
+
+```bash
+uv run python scripts/quadruped_ant_experiment.py \
+  --timesteps 80000 --samples 8000 --eval-episodes 5 \
+  --artifact-dir artifacts/quadruped_ant
+```
+
+For a quick smoke run:
+
+```bash
+uv run python scripts/quadruped_ant_experiment.py \
+  --timesteps 5000 --samples 1000 --eval-episodes 2 \
+  --artifact-dir artifacts/quadruped_ant_smoke
+```
+
+Outputs include:
+- `feature_heatmap.png` (which observations drive each joint)
+- `action_parity_joint0.png`
+- `gain_sweep.png` + `gain_sweep.csv`
+- `reward_comparison.png`
+- `gbm_action_<joint>_trees.csv` (full tree exports)
+
+Notebook:
+- `notebooks/quadruped_ant_explainable_walkthrough.ipynb`
+
+## Open the notebook walkthroughs
+
+```bash
+uv sync --extra notebook --extra interpret --extra quadruped
 uv run jupyter lab
 ```
 
-Notebook path:
+Notebooks:
 - `notebooks/explainable_model_tuning_walkthrough.ipynb`
+- `notebooks/quadruped_ant_explainable_walkthrough.ipynb`
 
 ## Run with symbolic regression (PySR)
 
@@ -61,7 +96,7 @@ uv run python distill_policy.py --symbolic
 
 PySR may download/manage a Julia runtime on first use, which can take a while.
 
-## Faster smoke test
+## Faster smoke test (Pendulum)
 
 ```bash
 uv run python distill_policy.py --timesteps 2000 --samples 1000 --episodes 3
