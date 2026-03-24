@@ -1,0 +1,31 @@
+[project]
+name = "explainable-rl-distill"
+version = "0.1.0"
+description = "Distill a PPO policy into interpretable surrogates (GBM + optional symbolic regression)."
+requires-python = ">=3.10"
+dependencies = [
+  "gymnasium[classic-control]>=0.29.1",
+  "stable-baselines3>=2.3.2",
+  "lightgbm>=4.3.0",
+  "scikit-learn>=1.5.0",
+  "numpy>=1.26.4",
+  "tqdm>=4.66.4",
+  "matplotlib>=3.8.4",
+  "pandas>=2.2.2",
+]
+
+[project.optional-dependencies]
+symbolic = [
+  "pysr>=0.20.5",
+]
+interpret = [
+  "interpret>=0.6.10",
+]
+notebook = [
+  "jupyterlab>=4.2.0",
+  "ipykernel>=6.29.5",
+]
+
+[tool.uv]
+package = false
+dev-dependencies = []
